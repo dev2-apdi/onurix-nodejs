@@ -57,7 +57,7 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 | `Balance.js`             | `GET`  | Consulta el saldo de créditos de la cuenta.                   |
 | `Security.js`            | `POST` | Bloquea un número de teléfono para no recibir comunicaciones. |
 | `VerificationCode2FA.js` | `POST` | Realiza la verificación de un código 2FA.                     |
-| `VerificationMessage.js` | `GET`  | Verifica el estado de un envío de SMS o llamada.              |
+| `VerificationMessage.js` | `GET`  | Consulta el estado de los mensajes de un envío, página por página. |
 
 ### Groups_and_Contacts
 | Archivo                          | Método | Descripción                              |
@@ -90,7 +90,7 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 | :------------------------ | :------------ | :-------------------------------------------------------------- |
 | `SendWhatsApp2FA.js`     | `POST (JSON)` | Envía un mensaje de WhatsApp con un código de verificación 2FA. |
 | `WhatsAppGeneralSend.js` | `POST (JSON)` | Envía un mensaje de WhatsApp usando una plantilla.              |
-| `SendWhatsAppWithoutTemplate.js` | `POST (JSON)` | Envía un mensaje de WhatsApp sin usar una plantilla. |
+| `SendWhatsAppWithoutTemplate.js` | `POST (JSON)` | Envía un mensaje de WhatsApp sin usar una plantilla: texto, imagen, documento, video o audio. |
 
 ## 📖 Uso
 
@@ -131,7 +131,7 @@ Para usar los ejemplos, necesitas reemplazar los valores de los placeholders (`A
 | `name`     | Nombre para un contacto o grupo.                                            | `Mi Grupo`                                   |
 | `lastname` | Apellido para un contacto.                                                  | `Pérez`                                      |
 | `email`    | Correo electrónico de un contacto.                                          | `ejemplo@email.com`                          |
-| `id`       | ID de un recurso (mensaje, contacto, grupo).                                | `12345`                                      |
+| `id`       | ID de un recurso (envío, contacto, grupo).                                  | `12345`                                      |
 | `group-id` | ID de un grupo.                                                             | `6789`                                       |
 | `groups`   | IDs de grupos separados por comas.                                          | `1,2,3`                                      |
 | `app-name` | Nombre de la aplicación 2FA creada en Onurix.                               | `MiApp`                                      |
@@ -142,14 +142,16 @@ Para usar los ejemplos, necesitas reemplazar los valores de los placeholders (`A
 | :----------- | :----------- | :-------------------------------------------------------------------------- |
 | **SMS**      | `sms`        | Contenido del mensaje de texto a enviar.                                    |
 | **SMS**      | `is-transactional` | (Opcional) `1` (por defecto): mensaje transaccional. `0`: mensaje comercial; los números inscritos en el Registro de Números Excluidos (RNE) que no aceptan SMS se rechazan con el error `1010`. |
+| **Estado del mensaje** | `id` | ID del envío: el primer `id` de la respuesta del envío, no el que está dentro de `data`. |
+| **Estado del mensaje** | `limit` | (Opcional) Mensajes por página, máximo `100`. |
+| **Estado del mensaje** | `page` | (Opcional) El `next_page` de la respuesta anterior. Repite hasta que sea `null`. |
 | **Llamadas** | `message`    | Mensaje que se reproducirá en la llamada.                                   |
 | **Llamadas** | `voice`      | Voz a usar en la llamada (ej. `Mariana`, `Penelope`).                       |
 | **Llamadas** | `audio-code` | ID de un audio previamente cargado en la plataforma.                        |
 | **URL**      | `url-long`   | La URL original que deseas acortar.                                         |
 | **URL**      | `alias`      | (Opcional) Alias personalizado para la URL corta.                           |
-| **WhatsApp** | `from_phone_meta_id` | ID del número de teléfono de origen en la plataforma de Meta.       |
 | **WhatsApp** | `templateId` | ID de la plantilla de WhatsApp aprobada por Meta.                           |
-| **WhatsApp** | `message`    | Un objeto JSON con el tipo y valor del mensaje a enviar.                   |
+| **WhatsApp** | `message`    | Un objeto JSON con el tipo (`text`, `image`, `document`, `video` o `audio`) y el valor del mensaje. Para un archivo, el valor es un objeto con `link` o `meta_media_id`. |
 | **WhatsApp** | `data`       | Un objeto JavaScript que se convertirá a JSON con los valores para la plantilla. |
 
 ### Ejemplo de parámetros para `SMS/SendSMS.js`
